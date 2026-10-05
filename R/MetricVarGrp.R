@@ -78,8 +78,8 @@ Metric <- R6::R6Class( # nolint: cyclocomp_linter object_linter_name
     #' Function to arrange all plots of the metric in the respective
     #' section of the report.
     #' Will be overwritten by the individual metric subclasses.
-    #' @param var_grp variable group
-    arrange_plots = function(var_grp) {
+    #' @param plotlist list of ggplots or a tibble with summarized data
+    arrange_plots = function(plotlist) {
       NULL
     },
 
@@ -108,9 +108,9 @@ Metric <- R6::R6Class( # nolint: cyclocomp_linter object_linter_name
         lpjml_calc <-
           keep_units_lpjml_calc(lpjml_calc,
                                 function(x) subset_years(x, self$m_options$year_subset))
-        if (!is.null(self$m_options$cell_subset))
-          lpjml_calc <- subset(lpjml_calc, cell = self$m_options$cell_subset)
       }
+      if (!is.null(self$m_options$cell_subset))
+        lpjml_calc <- subset(lpjml_calc, cell = self$m_options$cell_subset)
       summary <- self$summarize(lpjml_calc)
       self$store_summary(summary, var, type)
     },
