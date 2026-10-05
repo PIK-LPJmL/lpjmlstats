@@ -19,3 +19,5 @@
 ^.*CITATION.cff$
 ^\.claude$
 ^_pkgdown\.yml$
+^CODE_STYLE\.md$
+^dev$

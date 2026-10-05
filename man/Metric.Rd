@@ -140,13 +140,13 @@ Function to arrange all plots of the metric in the respective
 section of the report.
 Will be overwritten by the individual metric subclasses.
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$arrange_plots(var_grp)}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{Metric$arrange_plots(plotlist)}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{var_grp}}{variable group}
+\item{\code{plotlist}}{list of ggplots or a tibble with summarized data}
 }
 \if{html}{\out{</div>}}
 }
