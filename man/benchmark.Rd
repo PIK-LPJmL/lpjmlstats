@@ -13,6 +13,7 @@ benchmark(
   description = "",
   pdf_report = TRUE,
   ilamb_report = FALSE,
+  check = TRUE,
   ...
 )
 }
@@ -54,6 +55,10 @@ The list has to have the following structure:
 the \link{create_pdf_report} function.}
 
 \item{ilamb_report}{Logical, if TRUE a basic ILAMB report will be created}
+
+\item{check}{Logical, if TRUE (default) \link{check_settings} checks
+before the benchmarking starts, whether it can run through with the
+given directories, settings and metric options.}
 
 \item{...}{additional arguments to be passed to \link{create_pdf_report} like
 \code{output_file} for the directory and filename of the pdf report.}

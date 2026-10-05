@@ -24,6 +24,7 @@ TimeAvgMapTreeCover metric
 \subsection{Public methods}{
 \itemize{
 \item \href{#method-TimeAvgMapTreeCover-summarize}{\code{TimeAvgMapTreeCover$summarize()}}
+\item \href{#method-TimeAvgMapTreeCover-check_input}{\code{TimeAvgMapTreeCover$check_input()}}
 \item \href{#method-TimeAvgMapTreeCover-clone}{\code{TimeAvgMapTreeCover$clone()}}
 }
 }
@@ -60,6 +61,26 @@ add up bands for tree fpcs
 \item{\code{data}}{LPJmLDataCalc object to be summarized}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-TimeAvgMapTreeCover-check_input"></a>}}
+\if{latex}{\out{\hypertarget{method-TimeAvgMapTreeCover-check_input}{}}}
+\subsection{Method \code{check_input()}}{
+Check that the output has at least one band containing "tree".
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapTreeCover$check_input(meta)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{meta}}{Metadata of an output file}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+Character vector describing the problems found; empty if none.
 }
 }
 \if{html}{\out{<hr>}}

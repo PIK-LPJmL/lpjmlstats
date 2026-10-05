@@ -41,6 +41,7 @@ See \link{Metric} for the documentation of metrics in general.
 <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>lpjmlstats::Metric$transform_lpjml_calcs()</code></a></span></li>
 <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="GlobSumTimeseries" data-id="arrange_plots"><a href='../../lpjmlstats/html/GlobSumTimeseries.html#method-GlobSumTimeseries-arrange_plots'><code>lpjmlstats::GlobSumTimeseries$arrange_plots()</code></a></span></li>
 <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="GlobSumTimeseries" data-id="plot"><a href='../../lpjmlstats/html/GlobSumTimeseries.html#method-GlobSumTimeseries-plot'><code>lpjmlstats::GlobSumTimeseries$plot()</code></a></span></li>
+<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="CellSubsetAnnAvgTimeseries" data-id="check_input"><a href='../../lpjmlstats/html/CellSubsetAnnAvgTimeseries.html#method-CellSubsetAnnAvgTimeseries-check_input'><code>lpjmlstats::CellSubsetAnnAvgTimeseries$check_input()</code></a></span></li>
 </ul>
 </details>
 }}

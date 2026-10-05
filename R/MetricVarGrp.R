@@ -83,6 +83,17 @@ Metric <- R6::R6Class( # nolint: cyclocomp_linter object_linter_name
       NULL
     },
 
+    #' @description
+    #' Check metric specific requirements on an output before the
+    #' benchmarking starts, see \link{check_settings}.
+    #' Can be overwritten by metric subclasses that have such requirements.
+    #' @param meta Metadata of an output file, as returned by
+    #' \link[lpjmlkit]{read_meta}
+    #' @return Character vector describing the problems found; empty if none.
+    check_input = function(meta) {
+      character(0)
+    },
+
     #' @field m_options
     #' List of metric options
     #' Will be overwritten by the individual metric subclasses.

@@ -247,7 +247,9 @@ Three things rely on it:
 3. **Members share colour scales and axis ranges.** That only makes sense for the same quantity on the
    same support.
 
-Nothing checks the invariant. Some violations raise errors, but others pass silently:
+`check_settings()` checks the input files before a benchmark starts (cells, time steps, bands and
+grid of all setups, years needed, metric specific requirements). The processing steps themselves are
+not checked, and arithmetic is lenient, so some violations in a metric would pass silently:
 - Arithmetic stretches size-one dimensions to fit the other operand.
 - An under-test result with fewer bands than the baseline is accepted.
 - Aggregation can make different inputs look alike: setups covering different years both become one
