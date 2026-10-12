@@ -19,10 +19,9 @@ on this layer; their design is described in `design_doc_metrics.md`.
 **`lpjmlstats` is built on top of `lpjmlkit` and uses the functionality of `lpjmlkit` wherever possible.
 It adds only what statistical evaluation needs.**
 
-Reading files, metadata, grids, selecting subsets, conversion to raster formats and basic plotting come
+Reading files, metadata, grids, selecting subsets, conversion to raster/terra formats and basic plotting come
 from `lpjmlkit`. `lpjmlstats` adds arithmetic between outputs, aggregation over space and time, physical
-units, derived bands and regions. Its data objects are `lpjmlkit` data objects with these extensions, so
-everything that works on `lpjmlkit` data also works on them.
+units, derived bands (see e.g. the metric `TimeAvgMapTreeCover`) and regions. Its data objects are `lpjmlkit` data objects with these extensions, so everything that works on `lpjmlkit` data also works on them.
 
 **Why.** One code base for reading and handling LPJmL data, and users can apply what they know from
 `lpjmlkit` to benchmark results.
@@ -30,7 +29,7 @@ everything that works on `lpjmlkit` data also works on them.
 > **In the code**: `LPJmLDataCalc` inherits from `lpjmlkit::LPJmLData` and `LPJmLMetaDataCalc` from
 > `lpjmlkit::LPJmLMetaData`. `read_io_calc()` and `subset()` wrap `lpjmlkit::read_io()` and
 > the `lpjmlkit` `subset()` method; grids, cell areas and rasters use `LPJmLGridData`, `calc_cellarea()` and
-> `as_raster()` from `lpjmlkit`.
+> `as_terra()` from `lpjmlkit`. The terra format should always be preferred to the raster format.
 
 ### P2 · Data and metadata stay consistent
 
@@ -38,9 +37,7 @@ everything that works on `lpjmlkit` data also works on them.
 data also updates the metadata that describes it.**
 
 The metadata describes the unit, the bands, the grid or regions the data refers to, and how the data has
-been aggregated. When an operation changes any of these, it updates the metadata in the same step, so a
-data object is correct on its own at any point of the processing. This is what lets presentation code
-label results without further context (P9 of the metric design doc).
+been aggregated. When an operation changes any of these, it updates the metadata in the same step, so a data object is consistent with its metadata at any point of the processing. This is what lets presentation code (e.g. plot() functions) label results without further context (P9 of the metric design doc).
 
 **Why.** Metadata that no longer matches the data leads to wrong labels, wrong units or wrong weights
 without any error, and hides the processing history.
@@ -58,10 +55,12 @@ fixed dimension order: 1. space, 2. time, 3. bands.**
 
 Space is given by cells, or by regions after aggregation over space; a longitude/latitude layout is not
 supported. Time is a single dimension, also after aggregation (one step for the whole period, or one per
-year). Data in another order is brought into this order when it becomes an `lpjmlstats` data object.
+year). Differently ordered data are reordered to match this order when they become an
+`lpjmlstats` data object.
 
 **Why.** Aggregation, arithmetic and plotting can rely on the position of each dimension, which keeps
-them simple and fast.
+them simple and fast. The fixed dimension order also allows for faster vectorized operations,
+provided that these run along the largest dimension (normally the cell dimension).
 
 > **In the code**: the `LPJmLDataCalc` constructor reorders to `c("cell", "time", "band")` and stops for
 > other space formats. `lpjmlkit::read_io()` reads in this order by default. After space aggregation the

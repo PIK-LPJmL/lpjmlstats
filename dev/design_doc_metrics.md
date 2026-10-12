@@ -8,7 +8,7 @@ through it, and the rules a new metric has to follow.
 **A · What a metric is**
 - **P1** A metric measures how an output changes from a baseline setup to setups under test.
 - **P2** A metric is a pipeline that stores its results; tables and figures are made from the stored results.
-- **P3** Metrics are generic; configuration decides which metric evaluates which variable.
+- **P3** Metrics are generic and can be applied to any output variable; configuration decides which metric evaluates which variable.
 
 **B · How a metric processes data**
 - **P4** Four stages (summarize, compare, plot, arrange), each with one job and a narrow view.
@@ -16,7 +16,7 @@ through it, and the rules a new metric has to follow.
 
 **C · The variable group**
 - **P6** Results are organized by variable, in variable groups.
-- **P7** All members of a variable group have the same structure after every step. *This is the central invariant.*
+- **P7** All members of a variable group have the same structure after every step.
 - **P8** Every file is processed identically; the structure of a result never depends on data values.
 - **P9** Data objects carry their own descriptions.
 - **P10** The report shows exactly what a variable group contains.
@@ -24,7 +24,7 @@ through it, and the rules a new metric has to follow.
 **D · Building metrics**
 - **P11** Metrics are built from small, general building blocks.
 - **P12** A new metric inherits a pipeline and overrides only what differs.
-- **P13** Options are declared with defaults, validated, and belong to the metric.
+- **P13** Options are declared with defaults, validated through tests, and belong to the metric.
 - **P14** Units travel with the data; display units are applied once, at the end.
 - **P15** Modification of LPJmLDataCalc objects needs to be done with care.
 
@@ -33,9 +33,9 @@ through it, and the rules a new metric has to follow.
 | Term | Meaning | In the code |
 |---|---|---|
 | Variable | One LPJmL output file, optionally restricted to some of its bands | key of `settings`, e.g. `vegc` |
-| Setup | One setup of an LPJmL run (incuding settings, code, input data etc.), identified by a short simulation identifier | `sim_ident` |
+| Setup | One setup of an LPJmL run (including settings, code, input data etc.), identified by a short simulation identifier | `sim_ident` |
 | Baseline / under test | The single reference setup / the setups evaluated against it | `baseline_dir` / `under_test_dirs` |
-| Data object | An output or a reduced form of it, with its metadata, grid and unit | `LPJmLDataCalc` |
+| Data object | An output or a reduced form of it, with its metadata (setup, role, aggregation), grid and unit | `LPJmLDataCalc` |
 | Summary | The data object produced by reducing one file in the summarize stage | return value of `summarize()` |
 | Compare item | One kind of comparison, holding one result per setup under test | e.g. `compare$diff2base` |
 | Variable group | All summaries and comparison results of one variable within one metric; these are its members | `VarGrp`, `var_grp` |
@@ -110,8 +110,7 @@ data object = array (cells or regions × time × bands) + unit + metadata (setup
 
 ### P1 · A metric measures change from a baseline
 
-**A metric is a standard way to assess how one model output changes when going from a baseline setup
-to one or more setups under test.**
+**A metric is a standard way to assess how one model output changes in one or more setups under test compared to a baseline setup.**
 
 The baseline is the fixed reference. Every comparison is between one setup under test and the
 baseline, never between two setups under test. A metric does not judge whether an output is correct.
@@ -136,7 +135,7 @@ recomputing anything: with other options, as single figures, or outside the repo
 > the figures. After changing `bm$<metric>$m_options`, `create_pdf_report(bm)` re-renders the report
 > without recomputation.
 
-### P3 · Metrics are generic; configuration connects them to variables
+### P3 · Metrics are generic and can be applied to any output variable; configuration connects them to variables
 
 **A metric never refers to a particular output variable. Configuration, not code, decides which
 metrics evaluate which variable, and with which options.**
@@ -145,7 +144,7 @@ The same metric evaluates any variable for which its processing makes sense: a g
 pools, a global average for temperatures. Evaluating a new variable, or an existing one differently, is
 a configuration change. New code is needed only when no existing metric expresses the evaluation.
 
-**Why.** The evaluations needed keep changing, so choosing a metric must be easy and building one cheap.
+**Why.** The evaluations are flexible and keep changing. An existing metric must be easy to choose and a new metric easy to build.
 
 > **In the code**
 > ```r
@@ -171,7 +170,8 @@ and sees only the data that job needs.**
 3. **Plot** turns the stored results of all variables into figures or a table. It produces no new
    results.
 4. **Arrange** lays out the figures in the metric's report section, under the metric's title and
-   description.
+   description. Each metric corresponds to one section in the report, and this stage lays out
+   the plots of this section.
 
 **Why.** Narrow views keep stages simple, testable and individually replaceable (P12). They also make
 identical processing of all files possible (P8).
@@ -202,7 +202,7 @@ This places three constraints on a stage:
 **Why.** Raw outputs are large; reading each file once keeps memory use bounded and metrics independent.
 
 > **In the code**: `benchmark()` calls `retrieve_summaries()`, which calls each metric's
-> `capture_summary()`. Then come `compare_summaries()` and `apply_unit_conversion_table()`
+> `capture_summary()`. This is followed by `compare_summaries()` and `apply_unit_conversion_table()`
 > (`R/benchmark.R`). `aggregate()` and `read_file()` are memoised on data content
 > (`R/memoise_functions.R`).
 
@@ -378,21 +378,21 @@ Inheritance therefore means "reuses the pipeline of", not "is a scientific speci
 > `super$` reaches only methods, so inherited fields such as `description` are extended in
 > `initialize()`.
 
-### P13 · Options are declared with defaults, validated, and belong to the metric
+### P13 · Options are declared with defaults, validated through tests, and belong to the metric
 
 **Every configurable aspect of a metric is a named option with a default, declared by the metric. The
 declared options are the complete set it accepts; anything else is rejected. An option applies to
 everything the metric processes: all its variables and all setups.**
 
 Every metric has an option for the years it considers, and optionally a cell subset. Each metric exists
-once per benchmark, so a variable that needs different options needs a different metric. A metric that
-changes one option of its parent must restate the full option list, because declared options replace
+once per benchmark, so a variable that needs different options needs a different metric. A new metric that
+changes the default of one option of its parent must restate the full option list, because declared options replace
 the inherited ones.
 
 **Why.** Defaults make metrics usable without configuration, and validation catches misspelled options
 before a long run.
 
-> **In the code**: options are the R6 field `m_options`. `set_options()` (`R/benchmark.R`) stops on
+> **In the code**: options are the R6 field `m_options`. `set_options()` stops on
 > names that are not declared. `initialize_metrics()` creates one object per metric class.
 
 ### P14 · Units travel with the data; display units are applied once, at the end
