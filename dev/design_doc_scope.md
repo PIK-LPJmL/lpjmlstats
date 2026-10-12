@@ -28,7 +28,7 @@ and `bin2cdf()` (conversion of LPJmL binary output to NetCDF).
 |---|---|
 | Reading, writing and basic handling of LPJmL files, metadata and grids | `lpjmlkit` |
 | Running LPJmL for the standard benchmark runs | LPJmL_internal (`benchmark/`) |
-| Evaluation against observational data (ILAMB) | LPJmL_internal (`benchmark/ILAMB/`) |
+| Evaluation against observational data (ILAMB) | LPJmL_internal (`benchmark/`) |
 | Judging whether an output is correct in absolute terms | Not a goal: metrics measure change relative to a baseline |
 
 The ILAMB code still in lpjmlstats (`create_ilamb_report()`, `inst/ilamb/` and the `ilamb_report`
