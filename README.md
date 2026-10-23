@@ -56,7 +56,7 @@ A BibTeX entry for LaTeX users is
 @Misc{,
   title = {lpjmlstats: Statistical tools for LPJmL data analysis},
   author = {David Hötten and Jannes Breier and Christoph Müller and Stephen B. Wirth},
-  date = {2026-10-05},
+  date = {2026-10-23},
   year = {2026},
   url = {https://github.com/PIK-LPJmL/lpjmlstats},
   note = {Version: 0.10.4},
