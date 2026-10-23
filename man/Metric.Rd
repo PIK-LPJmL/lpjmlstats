@@ -65,6 +65,7 @@ and the comparisons for one variable.}
 \item \href{#method-Metric-compare}{\code{Metric$compare()}}
 \item \href{#method-Metric-plot}{\code{Metric$plot()}}
 \item \href{#method-Metric-arrange_plots}{\code{Metric$arrange_plots()}}
+\item \href{#method-Metric-check_input}{\code{Metric$check_input()}}
 \item \href{#method-Metric-capture_summary}{\code{Metric$capture_summary()}}
 \item \href{#method-Metric-store_summary}{\code{Metric$store_summary()}}
 \item \href{#method-Metric-add_comparisons}{\code{Metric$add_comparisons()}}
@@ -140,15 +141,38 @@ Function to arrange all plots of the metric in the respective
 section of the report.
 Will be overwritten by the individual metric subclasses.
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$arrange_plots(var_grp)}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{Metric$arrange_plots(plotlist)}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{var_grp}}{variable group}
+\item{\code{plotlist}}{list of ggplots or a tibble with summarized data}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Metric-check_input"></a>}}
+\if{latex}{\out{\hypertarget{method-Metric-check_input}{}}}
+\subsection{Method \code{check_input()}}{
+Check metric specific requirements on an output before the
+benchmarking starts, see \link{check_settings}.
+Can be overwritten by metric subclasses that have such requirements.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{Metric$check_input(meta)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{meta}}{Metadata of an output file, as returned by
+\link[lpjmlkit]{read_meta}}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+Character vector describing the problems found; empty if none.
 }
 }
 \if{html}{\out{<hr>}}

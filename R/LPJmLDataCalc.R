@@ -309,11 +309,8 @@ LPJmLDataCalc$set(
       path_to_table <-
         getOption(
           "lpjmlstats.unit_conversion_table",
-          getOption(
-            "LPJmLDataCalc.unit_conversion_table",
-            system.file("unit_conversions.csv",
-                        package = "lpjmlstats")
-          )
+          system.file("unit_conversions.csv",
+                      package = "lpjmlstats")
         )
     }
 

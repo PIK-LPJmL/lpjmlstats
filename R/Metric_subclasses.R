@@ -295,6 +295,23 @@ CellSubsetAnnAvgTimeseries <- # nolint: object_name_linter.
           aggregate(time = list(to = "years", stat = "mean"))
       },
 
+      #' @description
+      #' Check that the cells of option `cell` exist in the output
+      #' (cell names if given as strings, cell indices if given as numbers).
+      #' @param meta Metadata of an output file
+      #' @return Character vector describing the problems found; empty if none.
+      check_input = function(meta) {
+        cell <- self$m_options$cell
+        if (is.character(cell))
+          ok <- cell %in% as.character(meta$firstcell + seq_len(meta$ncell) - 1)
+        else
+          ok <- cell %in% seq_len(meta$ncell)
+        if (!all(ok))
+          return(paste0("option cell contains cells that are not in the output: ",
+                        toString(cell[!ok])))
+        character(0)
+      },
+
       #' @field m_options
       #' List of metric options specific to this metric:
       #' - `font_size`: integer, font size of the plot (default 6)
@@ -654,6 +671,16 @@ GlobSumTimeAvgTablePFT_harvest <- # nolint: object_name_linter.
         super$summarize(data * cft_frac)
       },
 
+      #' @description
+      #' Check that a cftfrac output exists next to the output.
+      #' @param meta Metadata of an output file
+      #' @return Character vector describing the problems found; empty if none.
+      check_input = function(meta) {
+        if (is.null(tryCatch(find_varfile(meta$._data_dir_, "cftfrac"), error = function(e) NULL)))
+          return("no cftfrac file found, which is needed for weighting")
+        character(0)
+      },
+
       #' @field title
       #' Section header used in the report
       title = "Global Sum Time Average Table PFT harvest",
@@ -683,6 +710,16 @@ GlobSumTimeAvgTableFPC <- R6::R6Class( # nolint: object_name_linter.
       bands <- data$meta$band_names
       data_s <- subset(data, band = bands[!bands %in% "natural stand fraction"])
       super$summarize(data_s * nat_stand_frac)
+    },
+
+    #' @description
+    #' Check that the output has the band "natural stand fraction".
+    #' @param meta Metadata of an output file
+    #' @return Character vector describing the problems found; empty if none.
+    check_input = function(meta) {
+      if (!"natural stand fraction" %in% meta$band_names)
+        return("band 'natural stand fraction' is missing, which is needed for weighting")
+      character(0)
     },
 
     #' @field title
@@ -720,6 +757,16 @@ GlobSumAnnTimeseriesPFT_harvest <- # nolint: object_name_linter.
         super$summarize(data * cft_frac)
       },
 
+      #' @description
+      #' Check that a cftfrac output exists next to the output.
+      #' @param meta Metadata of an output file
+      #' @return Character vector describing the problems found; empty if none.
+      check_input = function(meta) {
+        if (is.null(tryCatch(find_varfile(meta$._data_dir_, "cftfrac"), error = function(e) NULL)))
+          return("no cftfrac file found, which is needed for weighting")
+        character(0)
+      },
+
       #' @field title
       #' Section header used in the report
       title = "Global Sum Annual Time Series PFT harvest",
@@ -750,6 +797,16 @@ GlobSumAnnTimeseriesFPC <- R6::R6Class( # nolint: object_name_linter.
       bands <- data$meta$band_names
       data_s <- subset(data, band = bands[!bands %in% "natural stand fraction"])
       super$summarize(data_s * nat_stand_frac)
+    },
+
+    #' @description
+    #' Check that the output has the band "natural stand fraction".
+    #' @param meta Metadata of an output file
+    #' @return Character vector describing the problems found; empty if none.
+    check_input = function(meta) {
+      if (!"natural stand fraction" %in% meta$band_names)
+        return("band 'natural stand fraction' is missing, which is needed for weighting")
+      character(0)
     },
 
     #' @field title
@@ -784,6 +841,16 @@ TimeAvgMapTreeCover <- # nolint: object_name_linter.
         data$add_band("treecover_band", function(x) sum(x))
         data <- subset(data, band = "treecover_band")
         data <- aggregate(data, time = list(to = "sim_period", stat = "mean"))
+      },
+
+      #' @description
+      #' Check that the output has at least one band containing "tree".
+      #' @param meta Metadata of an output file
+      #' @return Character vector describing the problems found; empty if none.
+      check_input = function(meta) {
+        if (!any(grepl("tree", meta$band_names)))
+          return("no band containing 'tree' found")
+        character(0)
       },
 
       #' @field m_options

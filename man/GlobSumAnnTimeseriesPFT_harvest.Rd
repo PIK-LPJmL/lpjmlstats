@@ -20,6 +20,7 @@ GlobSumAnnTimeseriesPFT_harvest metric
 \subsection{Public methods}{
 \itemize{
 \item \href{#method-GlobSumAnnTimeseriesPFT_harvest-summarize}{\code{GlobSumAnnTimeseriesPFT_harvest$summarize()}}
+\item \href{#method-GlobSumAnnTimeseriesPFT_harvest-check_input}{\code{GlobSumAnnTimeseriesPFT_harvest$check_input()}}
 \item \href{#method-GlobSumAnnTimeseriesPFT_harvest-new}{\code{GlobSumAnnTimeseriesPFT_harvest$new()}}
 \item \href{#method-GlobSumAnnTimeseriesPFT_harvest-clone}{\code{GlobSumAnnTimeseriesPFT_harvest$clone()}}
 }
@@ -57,6 +58,26 @@ Weigh by cft_frac and then do the same as GlobSumAnnAvgTimeseries
 \item{\code{data}}{LPJmLDataCalc object to be summarized}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-GlobSumAnnTimeseriesPFT_harvest-check_input"></a>}}
+\if{latex}{\out{\hypertarget{method-GlobSumAnnTimeseriesPFT_harvest-check_input}{}}}
+\subsection{Method \code{check_input()}}{
+Check that a cftfrac output exists next to the output.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{GlobSumAnnTimeseriesPFT_harvest$check_input(meta)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{meta}}{Metadata of an output file}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+Character vector describing the problems found; empty if none.
 }
 }
 \if{html}{\out{<hr>}}

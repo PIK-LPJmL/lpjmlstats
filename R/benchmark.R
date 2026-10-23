@@ -33,6 +33,9 @@
 #' @param pdf_report Logical, if TRUE a pdf report will be created with
 #'  the \link{create_pdf_report} function.
 #' @param ilamb_report Logical, if TRUE a basic ILAMB report will be created
+#' @param check Logical, if TRUE (default) \link{check_settings} checks
+#'  before the benchmarking starts, whether it can run through with the
+#'  given directories, settings and metric options.
 #' @param ... additional arguments to be passed to \link{create_pdf_report} like
 #'  `output_file` for the directory and filename of the pdf report.
 #'
@@ -225,7 +228,14 @@ benchmark <-
            description = "",
            pdf_report = TRUE,
            ilamb_report = FALSE,
+           check = TRUE,
            ...) {
+
+    if (check) {
+      cat(cli::col_blue("Start the check of settings...\n"))
+      check_settings(baseline_dir, under_test_dirs, settings, metric_options, pdf_report, ...)
+      cat(cli::col_green("Check of settings completed. \n"))
+    }
 
     cat(cli::col_blue("Start the core numerical benchmarking...\n"))
 
@@ -670,17 +680,15 @@ split_variable_and_band <- function(var) {
   return(list(var_pure = var_pure, band = band))
 }
 
+# Function to get all years from the smallest to the largest year
+# that need to be read to fulfill the needs of all metrics
+years_needed <- function(metrics_of_var) {
+  years <- unlist(lapply(metrics_of_var, function(m) as.numeric(m$m_options$year_subset)))
+  min(years):max(years)
+}
+
 # Function to read in a file and subset it based on year_subsets of metrics
 read_in_time_subsetted <- function(dir, filename, metrics_of_var) {
-  # get the smallest and largest year that need to be read to fulfill needs of all metrics
-  min_year <- Inf
-  max_year <- -Inf
-  for (metric in metrics_of_var) {
-    years <- as.numeric(metric$m_options$year_subset)
-    if (min(years) < min_year) min_year <- min(years)
-    if (max(years) > max_year) max_year <- max(years)
-  }
-
   # add directory if provided
   if (!is.null(dir))
     path <- file.path(dir, filename)
@@ -688,7 +696,7 @@ read_in_time_subsetted <- function(dir, filename, metrics_of_var) {
     path <- filename
 
   # read the data
-  raw_data <- read_io_calc(path, subset = list(year = as.character(min_year:max_year)))
+  raw_data <- read_io_calc(path, subset = list(year = as.character(years_needed(metrics_of_var))))
 
   return(raw_data)
 }

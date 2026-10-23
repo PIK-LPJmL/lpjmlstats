@@ -37,6 +37,7 @@ especially if the metric generates many plots for each variable. (default FALSE)
 \subsection{Public methods}{
 \itemize{
 \item \href{#method-CellSubsetAnnAvgTimeseries-summarize}{\code{CellSubsetAnnAvgTimeseries$summarize()}}
+\item \href{#method-CellSubsetAnnAvgTimeseries-check_input}{\code{CellSubsetAnnAvgTimeseries$check_input()}}
 \item \href{#method-CellSubsetAnnAvgTimeseries-clone}{\code{CellSubsetAnnAvgTimeseries$clone()}}
 }
 }
@@ -76,6 +77,27 @@ Subset the cells and compute an annual average.
 }
 \subsection{Returns}{
 A summarized \link{LPJmLDataCalc} object
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-CellSubsetAnnAvgTimeseries-check_input"></a>}}
+\if{latex}{\out{\hypertarget{method-CellSubsetAnnAvgTimeseries-check_input}{}}}
+\subsection{Method \code{check_input()}}{
+Check that the cells of option \code{cell} exist in the output
+(cell names if given as strings, cell indices if given as numbers).
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{CellSubsetAnnAvgTimeseries$check_input(meta)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{meta}}{Metadata of an output file}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+Character vector describing the problems found; empty if none.
 }
 }
 \if{html}{\out{<hr>}}

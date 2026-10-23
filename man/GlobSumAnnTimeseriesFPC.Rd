@@ -20,6 +20,7 @@ GlobSumAnnTimeseriesFPC metric
 \subsection{Public methods}{
 \itemize{
 \item \href{#method-GlobSumAnnTimeseriesFPC-summarize}{\code{GlobSumAnnTimeseriesFPC$summarize()}}
+\item \href{#method-GlobSumAnnTimeseriesFPC-check_input}{\code{GlobSumAnnTimeseriesFPC$check_input()}}
 \item \href{#method-GlobSumAnnTimeseriesFPC-new}{\code{GlobSumAnnTimeseriesFPC$new()}}
 \item \href{#method-GlobSumAnnTimeseriesFPC-clone}{\code{GlobSumAnnTimeseriesFPC$clone()}}
 }
@@ -58,6 +59,26 @@ GlobSumAnnAvgTimeseries
 \item{\code{data}}{LPJmLDataCalc object to be summarized}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-GlobSumAnnTimeseriesFPC-check_input"></a>}}
+\if{latex}{\out{\hypertarget{method-GlobSumAnnTimeseriesFPC-check_input}{}}}
+\subsection{Method \code{check_input()}}{
+Check that the output has the band "natural stand fraction".
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{GlobSumAnnTimeseriesFPC$check_input(meta)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{meta}}{Metadata of an output file}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+Character vector describing the problems found; empty if none.
 }
 }
 \if{html}{\out{<hr>}}

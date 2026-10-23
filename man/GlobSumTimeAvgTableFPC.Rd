@@ -20,6 +20,7 @@ GlobSumTimeAvgTableFPC metric
 \subsection{Public methods}{
 \itemize{
 \item \href{#method-GlobSumTimeAvgTableFPC-summarize}{\code{GlobSumTimeAvgTableFPC$summarize()}}
+\item \href{#method-GlobSumTimeAvgTableFPC-check_input}{\code{GlobSumTimeAvgTableFPC$check_input()}}
 \item \href{#method-GlobSumTimeAvgTableFPC-new}{\code{GlobSumTimeAvgTableFPC$new()}}
 \item \href{#method-GlobSumTimeAvgTableFPC-clone}{\code{GlobSumTimeAvgTableFPC$clone()}}
 }
@@ -57,6 +58,26 @@ Weigh by natural stand fraction and then do the same as GlobSumTimeAvgTable
 \item{\code{data}}{LPJmLDataCalc object to be summarized}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-GlobSumTimeAvgTableFPC-check_input"></a>}}
+\if{latex}{\out{\hypertarget{method-GlobSumTimeAvgTableFPC-check_input}{}}}
+\subsection{Method \code{check_input()}}{
+Check that the output has the band "natural stand fraction".
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{GlobSumTimeAvgTableFPC$check_input(meta)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{meta}}{Metadata of an output file}
+}
+\if{html}{\out{</div>}}
+}
+\subsection{Returns}{
+Character vector describing the problems found; empty if none.
 }
 }
 \if{html}{\out{<hr>}}
