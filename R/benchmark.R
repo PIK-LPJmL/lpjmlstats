@@ -115,10 +115,10 @@
 #'  soilc = c(GlobSumTimeAvgTable),
 #'  # this give an aggregation to a single value for baseline and under test
 #'  # and their comparison, displayed in a table
-#'  mgpp = c(GlobSumTimeseries),
+#'  gpp = c(GlobSumTimeseries),
 #'  # this gives a time series for baseline and under test
 #'  # displayed as line plots
-#'  mnpp = c(TimeAvgMap)
+#'  npp = c(TimeAvgMap)
 #'  # this gives a time average for baseline and under test
 #'  # displayed as maps
 #' )

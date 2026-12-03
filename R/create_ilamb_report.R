@@ -5,7 +5,7 @@ create_ilamb_report <- function(baseline_dir = baseline_dir,
                                 under_test_dirs = under_test_dirs,
                                 sim_table = NULL,
                                 output_file = NULL,
-                                eval_vars = c("mgpp", "mevap", "mtransp", "mrh", "mnpp", "vegc"),
+                                eval_vars = c("gpp", "evap", "transp", "rh", "npp", "vegc"),
                                 ilamb_run_script = file.path(ilamb_dir, "ilamb_run_cmd.sh")) {
   # 1. Create the iLAMB output directory
   if (is.null(output_file) || length(output_file) == 0)
