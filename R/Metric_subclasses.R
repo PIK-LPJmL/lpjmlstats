@@ -890,12 +890,23 @@ GlobCellSumTimeAvgTable <- # nolint: object_name_linter.
     "GlobCellSumTimeAvgTable",
     inherit = GlobSumTimeAvgTable,
     public = list(
+      #' @description
+      #' First average over all time steps of the simulation period, then take
+      #' the unweighted global sum over the cells.
+      #' @param data LPJmLDataCalc object to be summarized
+      #' @return A summarized \link{LPJmLDataCalc} object
       summarize = function(data) {
         data |>
           aggregate(time = list(to = "sim_period", stat = "mean")) |>
           aggregate(cell = list(to = "global", stat = "sum"))
       },
+
+      #' @field title
+      #' Section header used in the report
       title = "Global Cell Sum Time Average Table",
+
+      #' @field description
+      #' Description used in the report
       description = "Cell values summed globally without terr_area weighting,
         then time-averaged.\n"
     )
@@ -910,12 +921,23 @@ GlobCellSumAnnAvgTimeseries <- # nolint: object_name_linter.
     "GlobCellSumAnnAvgTimeseries",
     inherit = GlobSumAnnAvgTimeseries,
     public = list(
+      #' @description
+      #' Take the mean for each year and then the unweighted global sum over
+      #' the cells.
+      #' @param data LPJmLDataCalc object to be summarized
+      #' @return A summarized \link{LPJmLDataCalc} object
       summarize = function(data) {
         data |>
           aggregate(time = list(to = "years", stat = "mean")) |>
           aggregate(cell = list(to = "global", stat = "sum"))
       },
+
+      #' @field title
+      #' Section header used in the report
       title = "Global Cell Sum Annual Average Time Series",
+
+      #' @field description
+      #' Description used in the report
       description = "Annual means summed globally without terr_area weighting.\n"
     )
   )
