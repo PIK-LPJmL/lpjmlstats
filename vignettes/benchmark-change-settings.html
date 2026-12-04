@@ -381,14 +381,14 @@ distribution.</p>
 <p>Therefore, we define the following settings:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>soil_temp_settings <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="co"># first top layer is evaluated by all mentioned metrics</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">msoiltemp1  =</span> <span class="fu">c</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">soiltemp1  =</span> <span class="fu">c</span>(</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>    GlobAvgTimeAvgTable,</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>    GlobAvgAnnAvgTimeseries,</span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>    GlobAvgTimeseries,</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    TimeAvgMap</span>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>  ),</span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  <span class="co"># third layer is also evaulated but only by an annual time series</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="at">msoiltemp3  =</span> <span class="fu">c</span>(GlobAvgAnnAvgTimeseries)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="at">soiltemp3  =</span> <span class="fu">c</span>(GlobAvgAnnAvgTimeseries)</span>
 <span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>)</span></code></pre></div>
 <p>These are already valid settings that could be used in the benchmark
 function, to have a benchmark that only evaluates soil temperature.

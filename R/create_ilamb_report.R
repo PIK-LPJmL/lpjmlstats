@@ -55,7 +55,7 @@ create_ilamb_report <- function(baseline_dir = baseline_dir,
   # 5. Convert vars to NetCDF using the R bin2cdf function
   process_var <- function(var) {
     for (dir in c(baseline_dir, under_test_dirs)) {
-      input_file <- file.path(dir, paste0(var, ".bin.json"))
+      input_file <- find_output_file(dir, var, ".bin.json")
       ident <- get_subfolder_name(dir)
 
       # Read metadata to get standardized variable name (bin2cdf will read it again,

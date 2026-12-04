@@ -11,182 +11,193 @@ A meta data container for the LPJmLDataCalc class that extends the
 \code{\link[lpjmlkit:LPJmLMetaData]{lpjmlkit::LPJmLMetaData}} -> \code{LPJmLMetaDataCalc}
 }
 \section{Active bindings}{
-\if{html}{\out{<div class="r6-active-bindings">}}
-\describe{
-\item{\code{space_aggregation}}{boolean, Indication weather the data has been
+  \if{html}{\out{<div class="r6-active-bindings">}}
+  \describe{
+    \item{\code{space_aggregation}}{boolean, Indication weather the data has been
 subject to space aggregation.}
 
-\item{\code{time_aggregation}}{boolean, Indication weather the data has been
+    \item{\code{time_aggregation}}{boolean, Indication weather the data has been
 subject to time aggregation.}
 
-\item{\code{band_names_disp}}{named vector, versions of band names used for display, usually shorter}
+    \item{\code{band_names_disp}}{named vector, versions of band names used for display, usually shorter}
 
-\item{\code{pos_in_var_grp}}{list, position of the lpjml_calc inside of its var_grp.}
+    \item{\code{pos_in_var_grp}}{list, position of the lpjml_calc inside of its var_grp.}
 
-\item{\code{sim_ident}}{string, simulation identifier}
+    \item{\code{sim_ident}}{string, simulation identifier}
 
-\item{\code{name}}{string, hopefully model version invariant name of the variable}
+    \item{\code{name}}{string, hopefully model version invariant name of the variable}
 
-\item{\code{var_and_band_disp}}{string, variable name together with name of first band, e.g. \verb{soiln$200}}
-}
-\if{html}{\out{</div>}}
+    \item{\code{var_and_band_disp}}{string, variable name together with name of first band, e.g. \verb{soiln$200}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-LPJmLMetaDataCalc-new}{\code{LPJmLMetaDataCalc$new()}}
-\item \href{#method-LPJmLMetaDataCalc-.__set_space_aggregation__}{\code{LPJmLMetaDataCalc$.__set_space_aggregation__()}}
-\item \href{#method-LPJmLMetaDataCalc-.__set_time_aggregation__}{\code{LPJmLMetaDataCalc$.__set_time_aggregation__()}}
-\item \href{#method-LPJmLMetaDataCalc-print}{\code{LPJmLMetaDataCalc$print()}}
-\item \href{#method-LPJmLMetaDataCalc-.__set_sim_ident__}{\code{LPJmLMetaDataCalc$.__set_sim_ident__()}}
-\item \href{#method-LPJmLMetaDataCalc-.__set_pos_in_var_grp__}{\code{LPJmLMetaDataCalc$.__set_pos_in_var_grp__()}}
-\item \href{#method-LPJmLMetaDataCalc-clone}{\code{LPJmLMetaDataCalc$clone()}}
+  \itemize{
+    \item \href{#method-LPJmLMetaDataCalc-initialize}{\code{LPJmLMetaDataCalc$new()}}
+    \item \href{#method-LPJmLMetaDataCalc-.__set_space_aggregation__}{\code{LPJmLMetaDataCalc$.__set_space_aggregation__()}}
+    \item \href{#method-LPJmLMetaDataCalc-.__set_time_aggregation__}{\code{LPJmLMetaDataCalc$.__set_time_aggregation__()}}
+    \item \href{#method-LPJmLMetaDataCalc-print}{\code{LPJmLMetaDataCalc$print()}}
+    \item \href{#method-LPJmLMetaDataCalc-.__set_sim_ident__}{\code{LPJmLMetaDataCalc$.__set_sim_ident__()}}
+    \item \href{#method-LPJmLMetaDataCalc-.__set_pos_in_var_grp__}{\code{LPJmLMetaDataCalc$.__set_pos_in_var_grp__()}}
+    \item \href{#method-LPJmLMetaDataCalc-clone}{\code{LPJmLMetaDataCalc$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__init_grid__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__init_grid__'><code>lpjmlkit::LPJmLMetaData$.__init_grid__()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__set_attribute__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__set_attribute__'><code>lpjmlkit::LPJmLMetaData$.__set_attribute__()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__transform_space_format__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__transform_space_format__'><code>lpjmlkit::LPJmLMetaData$.__transform_space_format__()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__transform_time_format__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__transform_time_format__'><code>lpjmlkit::LPJmLMetaData$.__transform_time_format__()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__update_subset__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__update_subset__'><code>lpjmlkit::LPJmLMetaData$.__update_subset__()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id="as_header"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-as_header'><code>lpjmlkit::LPJmLMetaData$as_header()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id="as_list"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-as_list'><code>lpjmlkit::LPJmLMetaData$as_list()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__init_grid__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__init_grid__'><code>lpjmlkit::LPJmLMetaData$.__init_grid__()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__set_attribute__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__set_attribute__'><code>lpjmlkit::LPJmLMetaData$.__set_attribute__()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__transform_space_format__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__transform_space_format__'><code>lpjmlkit::LPJmLMetaData$.__transform_space_format__()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__transform_time_format__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__transform_time_format__'><code>lpjmlkit::LPJmLMetaData$.__transform_time_format__()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id=".__update_subset__"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-.__update_subset__'><code>lpjmlkit::LPJmLMetaData$.__update_subset__()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id="as_header"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-as_header'><code>lpjmlkit::LPJmLMetaData$as_header()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlkit" data-topic="LPJmLMetaData" data-id="as_list"><a href='../../lpjmlkit/html/LPJmLMetaData.html#method-LPJmLMetaData-as_list'><code>lpjmlkit::LPJmLMetaData$as_list()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-LPJmLMetaDataCalc-new"></a>}}
-\if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-new}{}}}
-\subsection{Method \code{new()}}{
-Initialize the LPJmLMetaDataCalc object by copying all
+\if{html}{\out{<a id="method-LPJmLMetaDataCalc-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-initialize}{}}}
+\subsection{\code{LPJmLMetaDataCalc$new()}}{
+  Initialize the LPJmLMetaDataCalc object by copying all
 private attributes from an LPJmLMetaData object to private attributes
 of this object.
 !Internal method only to be used for package development!
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$new(lpjml_meta)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$new(lpjml_meta)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{lpjml_meta}}{an LPJmLMetaData object.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{lpjml_meta}}{an LPJmLMetaData object.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LPJmLMetaDataCalc-.__set_space_aggregation__"></a>}}
 \if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-.__set_space_aggregation__}{}}}
-\subsection{Method \code{.__set_space_aggregation__()}}{
-Save in metadata that data is in space_aggregation format
+\subsection{\code{LPJmLMetaDataCalc$.__set_space_aggregation__()}}{
+  Save in metadata that data is in space_aggregation format
 !Internal method only to be used for package development!
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$.__set_space_aggregation__(agg_method)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$.__set_space_aggregation__(agg_method)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{agg_method}}{string indicating the aggregation method}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{agg_method}}{string indicating the aggregation method}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LPJmLMetaDataCalc-.__set_time_aggregation__"></a>}}
 \if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-.__set_time_aggregation__}{}}}
-\subsection{Method \code{.__set_time_aggregation__()}}{
-Save in metadata that data is in time_aggregation format
+\subsection{\code{LPJmLMetaDataCalc$.__set_time_aggregation__()}}{
+  Save in metadata that data is in time_aggregation format
 !Internal method only to be used for package development!
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$.__set_time_aggregation__(agg_method)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$.__set_time_aggregation__(agg_method)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{agg_method}}{string indicating the aggregation method}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{agg_method}}{string indicating the aggregation method}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LPJmLMetaDataCalc-print"></a>}}
 \if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-print}{}}}
-\subsection{Method \code{print()}}{
-Wrapper for \code{\link{LPJmLMetaData}} print method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$print(spaces = "", ...)}\if{html}{\out{</div>}}
+\subsection{\code{LPJmLMetaDataCalc$print()}}{
+  Wrapper for \code{\link[lpjmlkit:LPJmLMetaData]{LPJmLMetaData}} print method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$print(spaces = "", ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{spaces}}{string of spaces to be printed as prefix}
+      \item{\code{...}}{additional arguments passed to \code{\link[lpjmlkit:LPJmLMetaData]{LPJmLMetaData}} print method}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{spaces}}{string of spaces to be printed as prefix}
-
-\item{\code{...}}{additional arguments passed to \code{\link{LPJmLMetaData}} print method}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LPJmLMetaDataCalc-.__set_sim_ident__"></a>}}
 \if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-.__set_sim_ident__}{}}}
-\subsection{Method \code{.__set_sim_ident__()}}{
-Set the simulation identifier
+\subsection{\code{LPJmLMetaDataCalc$.__set_sim_ident__()}}{
+  Set the simulation identifier
 !Internal method only to be used for package development!
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$.__set_sim_ident__(sim_ident)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$.__set_sim_ident__(sim_ident)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{sim_ident}}{string, simulation identifier}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{sim_ident}}{string, simulation identifier}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LPJmLMetaDataCalc-.__set_pos_in_var_grp__"></a>}}
 \if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-.__set_pos_in_var_grp__}{}}}
-\subsection{Method \code{.__set_pos_in_var_grp__()}}{
-Set the position of the lpjml_calc inside of its var_grp.
+\subsection{\code{LPJmLMetaDataCalc$.__set_pos_in_var_grp__()}}{
+  Set the position of the lpjml_calc inside of its var_grp.
 !Internal method only to be used for package development!
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$.__set_pos_in_var_grp__(pos_in_var_grp)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{pos_in_var_grp}}{A list with the position of the lpjml_calc
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$.__set_pos_in_var_grp__(pos_in_var_grp)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{pos_in_var_grp}}{A list with the position of the lpjml_calc
 inside of the var_grp. The first entry is the type; can be
 "baseline", "under_test" or "compare".
 The second entry is the compare item if
 of type "compare", e.g. "diff".
 E.g. list("under_test") or list("compare", "diff").}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LPJmLMetaDataCalc-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-LPJmLMetaDataCalc-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LPJmLMetaDataCalc$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{LPJmLMetaDataCalc$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LPJmLMetaDataCalc$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

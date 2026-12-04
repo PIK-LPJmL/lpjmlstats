@@ -86,3 +86,22 @@ test_that("check_settings lists all problems at once", {
   file.remove(file.path(dir, c("terr_area.bin.json", "terr_area.bin")))
   expect_error(run_check(dir), "2 problem\\(s\\) found")
 })
+
+test_that("output files with time step prefix of LPJmL < 6.2.4 are found", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
+  dir <- copy_testdata()
+  file.rename(file.path(dir, "soiln.bin.json"), file.path(dir, "msoiln.bin.json"))
+  expect_warning(file <- find_output_file(dir, "soiln", ".bin.json"), "deprecated")
+  expect_equal(basename(file), "msoiln.bin.json")
+  expect_warning(run_check(dir), "deprecated")
+  expect_warning(out <- benchmark(baseline_dir, dir, list(soiln = c(GlobSumTimeAvgTable)),
+                                  metric_options = test_options[1], pdf_report = FALSE,
+                                  check = FALSE),
+                 "deprecated")
+  expect_equal(out$GlobSumTimeAvgTable$var_grp_list$soiln$under_test[[1]]$data, 196.5053,
+               ignore_attr = TRUE, tolerance = 1e-6)
+
+  # a prefixed file with a different name in its metadata is not used
+  edit_meta(dir, "msoiln", variable = "msoiln")
+  expect_equal(find_output_file(dir, "soiln", ".bin.json"), file.path(dir, "soiln.bin.json"))
+})

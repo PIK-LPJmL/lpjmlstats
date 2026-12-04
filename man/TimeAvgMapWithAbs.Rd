@@ -8,12 +8,12 @@ TimeAvgMapWithAbs metric.
 See \link{Metric} for the documentation of metrics in general.
 }
 \section{Super classes}{
-\code{\link[lpjmlstats:Metric]{lpjmlstats::Metric}} -> \code{\link[lpjmlstats:TimeAvgMap]{lpjmlstats::TimeAvgMap}} -> \code{TimeAvgMapWithAbs}
+\code{\link[lpjmlstats:Metric]{Metric}} -> \code{\link[lpjmlstats:TimeAvgMap]{TimeAvgMap}} -> \code{TimeAvgMapWithAbs}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{m_options}}{List of metric options specific to this metric:
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{m_options}}{List of metric options specific to this metric:
 \itemize{
 \item \code{font_size}: integer, font size of the map plot (default 6)
 \item \code{highlight}: vector of strings, indicating which variables
@@ -42,101 +42,107 @@ especially if the metric generates many plots for each variable. (default FALSE)
 \item \code{band_subheading}: analogous to var_subheading but for bands (default FALSE)
 }}
 
-\item{\code{title}}{Section header used in the report}
+    \item{\code{title}}{Section header used in the report}
 
-\item{\code{description}}{Description used in the report}
-}
-\if{html}{\out{</div>}}
+    \item{\code{description}}{Description used in the report}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-TimeAvgMapWithAbs-compare}{\code{TimeAvgMapWithAbs$compare()}}
-\item \href{#method-TimeAvgMapWithAbs-plot}{\code{TimeAvgMapWithAbs$plot()}}
-\item \href{#method-TimeAvgMapWithAbs-arrange_plots}{\code{TimeAvgMapWithAbs$arrange_plots()}}
-\item \href{#method-TimeAvgMapWithAbs-clone}{\code{TimeAvgMapWithAbs$clone()}}
+  \itemize{
+    \item \href{#method-TimeAvgMapWithAbs-compare}{\code{TimeAvgMapWithAbs$compare()}}
+    \item \href{#method-TimeAvgMapWithAbs-plot}{\code{TimeAvgMapWithAbs$plot()}}
+    \item \href{#method-TimeAvgMapWithAbs-arrange_plots}{\code{TimeAvgMapWithAbs$arrange_plots()}}
+    \item \href{#method-TimeAvgMapWithAbs-clone}{\code{TimeAvgMapWithAbs$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_compare_meta"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_compare_meta'><code>lpjmlstats::Metric$add_compare_meta()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_comparisons"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_comparisons'><code>lpjmlstats::Metric$add_comparisons()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="capture_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-capture_summary'><code>lpjmlstats::Metric$capture_summary()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="check_input"><a href='../../lpjmlstats/html/Metric.html#method-Metric-check_input'><code>lpjmlstats::Metric$check_input()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="generate_report_content"><a href='../../lpjmlstats/html/Metric.html#method-Metric-generate_report_content'><code>lpjmlstats::Metric$generate_report_content()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_description"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_description'><code>lpjmlstats::Metric$print_metric_description()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_header"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_header'><code>lpjmlstats::Metric$print_metric_header()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_year_subset"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_year_subset'><code>lpjmlstats::Metric$print_year_subset()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="store_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-store_summary'><code>lpjmlstats::Metric$store_summary()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>lpjmlstats::Metric$transform_lpjml_calcs()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMap" data-id="summarize"><a href='../../lpjmlstats/html/TimeAvgMap.html#method-TimeAvgMap-summarize'><code>lpjmlstats::TimeAvgMap$summarize()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_compare_meta"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_compare_meta'><code>Metric$add_compare_meta()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_comparisons"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_comparisons'><code>Metric$add_comparisons()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="capture_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-capture_summary'><code>Metric$capture_summary()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="check_input"><a href='../../lpjmlstats/html/Metric.html#method-Metric-check_input'><code>Metric$check_input()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="generate_report_content"><a href='../../lpjmlstats/html/Metric.html#method-Metric-generate_report_content'><code>Metric$generate_report_content()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_description"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_description'><code>Metric$print_metric_description()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_header"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_header'><code>Metric$print_metric_header()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_year_subset"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_year_subset'><code>Metric$print_year_subset()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="store_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-store_summary'><code>Metric$store_summary()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>Metric$transform_lpjml_calcs()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMap" data-id="summarize"><a href='../../lpjmlstats/html/TimeAvgMap.html#method-TimeAvgMap-summarize'><code>TimeAvgMap$summarize()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapWithAbs-compare"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapWithAbs-compare}{}}}
-\subsection{Method \code{compare()}}{
-Compare the baseline summary with the under test summaries by
+\subsection{\code{TimeAvgMapWithAbs$compare()}}{
+  Compare the baseline summary with the under test summaries by
 subtracting the baseline from the under test.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapWithAbs$compare(var_grp)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapWithAbs$compare(var_grp)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{var_grp}}{variable group}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{var_grp}}{variable group}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapWithAbs-plot"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapWithAbs-plot}{}}}
-\subsection{Method \code{plot()}}{
-Create a map plot with country border overlay.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapWithAbs$plot()}\if{html}{\out{</div>}}
+\subsection{\code{TimeAvgMapWithAbs$plot()}}{
+  Create a map plot with country border overlay.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapWithAbs$plot()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A list of map ggplots
+  }
 }
 
-\subsection{Returns}{
-A list of map ggplots
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapWithAbs-arrange_plots"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapWithAbs-arrange_plots}{}}}
-\subsection{Method \code{arrange_plots()}}{
-Arrange the map plots side by side
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapWithAbs$arrange_plots(plotlist)}\if{html}{\out{</div>}}
+\subsection{\code{TimeAvgMapWithAbs$arrange_plots()}}{
+  Arrange the map plots side by side
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapWithAbs$arrange_plots(plotlist)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{plotlist}}{List of map ggplots}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{plotlist}}{List of map ggplots}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapWithAbs-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapWithAbs-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapWithAbs$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{TimeAvgMapWithAbs$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapWithAbs$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

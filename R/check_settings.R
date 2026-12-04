@@ -112,7 +112,7 @@ check_settings <- function(baseline_dir, # nolint: cyclocomp_linter.
     years <- range(years_needed(metrics_of_var))
     metas <- list()
     for (dir in valid_dirs) {
-      file <- file.path(dir, paste0(var_band$var_pure, suffix))
+      file <- find_output_file(dir, var_band$var_pure, suffix)
       if (!file.exists(file)) {
         errors <- c(errors, paste0(var, ": file ", file, " does not exist"))
         next

@@ -8,12 +8,12 @@ CellSubsetAnnAvgTimeseries metric.
 See \link{Metric} for the documentation of metrics in general.
 }
 \section{Super classes}{
-\code{\link[lpjmlstats:Metric]{lpjmlstats::Metric}} -> \code{\link[lpjmlstats:GlobSumTimeseries]{lpjmlstats::GlobSumTimeseries}} -> \code{\link[lpjmlstats:GlobAvgTimeseries]{lpjmlstats::GlobAvgTimeseries}} -> \code{CellSubsetAnnAvgTimeseries}
+\code{\link[lpjmlstats:Metric]{Metric}} -> \code{\link[lpjmlstats:GlobSumTimeseries]{GlobSumTimeseries}} -> \code{\link[lpjmlstats:GlobAvgTimeseries]{GlobAvgTimeseries}} -> \code{CellSubsetAnnAvgTimeseries}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{m_options}}{List of metric options specific to this metric:
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{m_options}}{List of metric options specific to this metric:
 \itemize{
 \item \code{font_size}: integer, font size of the plot (default 6)
 \item \code{year_subset}: character vector, defines which calendar years the metric considers,
@@ -27,94 +27,98 @@ especially if the metric generates many plots for each variable. (default FALSE)
 \item \code{band_subheading}: analogous to var_subheading but for bands (default FALSE)
 }}
 
-\item{\code{description}}{Description used in the report}
+    \item{\code{description}}{Description used in the report}
 
-\item{\code{title}}{Section header used in the report}
-}
-\if{html}{\out{</div>}}
+    \item{\code{title}}{Section header used in the report}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-CellSubsetAnnAvgTimeseries-summarize}{\code{CellSubsetAnnAvgTimeseries$summarize()}}
-\item \href{#method-CellSubsetAnnAvgTimeseries-check_input}{\code{CellSubsetAnnAvgTimeseries$check_input()}}
-\item \href{#method-CellSubsetAnnAvgTimeseries-clone}{\code{CellSubsetAnnAvgTimeseries$clone()}}
+  \itemize{
+    \item \href{#method-CellSubsetAnnAvgTimeseries-summarize}{\code{CellSubsetAnnAvgTimeseries$summarize()}}
+    \item \href{#method-CellSubsetAnnAvgTimeseries-check_input}{\code{CellSubsetAnnAvgTimeseries$check_input()}}
+    \item \href{#method-CellSubsetAnnAvgTimeseries-clone}{\code{CellSubsetAnnAvgTimeseries$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_compare_meta"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_compare_meta'><code>lpjmlstats::Metric$add_compare_meta()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_comparisons"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_comparisons'><code>lpjmlstats::Metric$add_comparisons()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="capture_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-capture_summary'><code>lpjmlstats::Metric$capture_summary()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="compare"><a href='../../lpjmlstats/html/Metric.html#method-Metric-compare'><code>lpjmlstats::Metric$compare()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="generate_report_content"><a href='../../lpjmlstats/html/Metric.html#method-Metric-generate_report_content'><code>lpjmlstats::Metric$generate_report_content()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_description"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_description'><code>lpjmlstats::Metric$print_metric_description()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_header"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_header'><code>lpjmlstats::Metric$print_metric_header()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_year_subset"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_year_subset'><code>lpjmlstats::Metric$print_year_subset()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="store_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-store_summary'><code>lpjmlstats::Metric$store_summary()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>lpjmlstats::Metric$transform_lpjml_calcs()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="GlobSumTimeseries" data-id="arrange_plots"><a href='../../lpjmlstats/html/GlobSumTimeseries.html#method-GlobSumTimeseries-arrange_plots'><code>lpjmlstats::GlobSumTimeseries$arrange_plots()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="GlobSumTimeseries" data-id="plot"><a href='../../lpjmlstats/html/GlobSumTimeseries.html#method-GlobSumTimeseries-plot'><code>lpjmlstats::GlobSumTimeseries$plot()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_compare_meta"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_compare_meta'><code>Metric$add_compare_meta()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_comparisons"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_comparisons'><code>Metric$add_comparisons()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="capture_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-capture_summary'><code>Metric$capture_summary()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="compare"><a href='../../lpjmlstats/html/Metric.html#method-Metric-compare'><code>Metric$compare()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="generate_report_content"><a href='../../lpjmlstats/html/Metric.html#method-Metric-generate_report_content'><code>Metric$generate_report_content()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_description"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_description'><code>Metric$print_metric_description()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_header"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_header'><code>Metric$print_metric_header()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_year_subset"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_year_subset'><code>Metric$print_year_subset()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="store_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-store_summary'><code>Metric$store_summary()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>Metric$transform_lpjml_calcs()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="GlobSumTimeseries" data-id="arrange_plots"><a href='../../lpjmlstats/html/GlobSumTimeseries.html#method-GlobSumTimeseries-arrange_plots'><code>GlobSumTimeseries$arrange_plots()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="GlobSumTimeseries" data-id="plot"><a href='../../lpjmlstats/html/GlobSumTimeseries.html#method-GlobSumTimeseries-plot'><code>GlobSumTimeseries$plot()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CellSubsetAnnAvgTimeseries-summarize"></a>}}
 \if{latex}{\out{\hypertarget{method-CellSubsetAnnAvgTimeseries-summarize}{}}}
-\subsection{Method \code{summarize()}}{
-Subset the cells and compute an annual average.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CellSubsetAnnAvgTimeseries$summarize(lpjml_data)}\if{html}{\out{</div>}}
+\subsection{\code{CellSubsetAnnAvgTimeseries$summarize()}}{
+  Subset the cells and compute an annual average.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CellSubsetAnnAvgTimeseries$summarize(lpjml_data)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{lpjml_data}}{LPJmLDataCalc object to be summarized}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A summarized \link{LPJmLDataCalc} object
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{lpjml_data}}{LPJmLDataCalc object to be summarized}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-A summarized \link{LPJmLDataCalc} object
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CellSubsetAnnAvgTimeseries-check_input"></a>}}
 \if{latex}{\out{\hypertarget{method-CellSubsetAnnAvgTimeseries-check_input}{}}}
-\subsection{Method \code{check_input()}}{
-Check that the cells of option \code{cell} exist in the output
+\subsection{\code{CellSubsetAnnAvgTimeseries$check_input()}}{
+  Check that the cells of option \code{cell} exist in the output
 (cell names if given as strings, cell indices if given as numbers).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CellSubsetAnnAvgTimeseries$check_input(meta)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CellSubsetAnnAvgTimeseries$check_input(meta)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{meta}}{Metadata of an output file}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Character vector describing the problems found; empty if none.
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{meta}}{Metadata of an output file}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Character vector describing the problems found; empty if none.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CellSubsetAnnAvgTimeseries-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-CellSubsetAnnAvgTimeseries-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CellSubsetAnnAvgTimeseries$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{CellSubsetAnnAvgTimeseries$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CellSubsetAnnAvgTimeseries$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

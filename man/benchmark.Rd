@@ -141,10 +141,10 @@ settings <- list(
  soilc = c(GlobSumTimeAvgTable),
  # this give an aggregation to a single value for baseline and under test
  # and their comparison, displayed in a table
- mgpp = c(GlobSumTimeseries),
+ gpp = c(GlobSumTimeseries),
  # this gives a time series for baseline and under test
  # displayed as line plots
- mnpp = c(TimeAvgMap)
+ npp = c(TimeAvgMap)
  # this gives a time average for baseline and under test
  # displayed as maps
 )
@@ -157,7 +157,7 @@ BM_data <- benchmark("path_to_baseline_results",
 # Benchmark soiltemp in addition to default settings
 # with a special metric
 settings <- c(default_settings, # use default settings
-              list(msoiltemp1 = c(GlobAvgTimeAvgTable, TimeAvgMap))
+              list(soiltemp1 = c(GlobAvgTimeAvgTable, TimeAvgMap))
               # GlobAvgTimeAvgTable uses a weighted average over space
               # instead of the standard weighted sum
               )
