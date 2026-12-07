@@ -115,10 +115,10 @@
 #'  soilc = c(GlobSumTimeAvgTable),
 #'  # this give an aggregation to a single value for baseline and under test
 #'  # and their comparison, displayed in a table
-#'  mgpp = c(GlobSumTimeseries),
+#'  gpp = c(GlobSumTimeseries),
 #'  # this gives a time series for baseline and under test
 #'  # displayed as line plots
-#'  mnpp = c(TimeAvgMap)
+#'  npp = c(TimeAvgMap)
 #'  # this gives a time average for baseline and under test
 #'  # displayed as maps
 #' )
@@ -131,7 +131,7 @@
 #' # Benchmark soiltemp in addition to default settings
 #' # with a special metric
 #' settings <- c(default_settings, # use default settings
-#'               list(msoiltemp1 = c(GlobAvgTimeAvgTable, TimeAvgMap))
+#'               list(soiltemp1 = c(GlobAvgTimeAvgTable, TimeAvgMap))
 #'               # GlobAvgTimeAvgTable uses a weighted average over space
 #'               # instead of the standard weighted sum
 #'               )
@@ -608,11 +608,11 @@ retrieve_summaries <-
 
         # get varname, bandname and filename
         var_band <- split_variable_and_band(var)
-        filename <- paste0(var_band$var_pure, suffix)
+        file <- find_output_file(dir, var_band$var_pure, suffix)
 
         # load potentially large raw dataset into memory
         cat(paste0("Process ", type, " ", cli::col_blue(var), " ...\n"))
-        raw_data <- read_in_time_subsetted(dir, filename, metrics_of_var)
+        raw_data <- read_in_time_subsetted(NULL, file, metrics_of_var)
         raw_data$add_grid()
         if (!is.null(var_band$band)) {
           raw_data <- subset(raw_data, band = var_band$band)

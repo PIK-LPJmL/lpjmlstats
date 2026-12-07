@@ -59,14 +59,14 @@ Therefore, we define the following settings:
 ```{r create_settings_extension}
 soil_temp_settings <- list(
   # first top layer is evaluated by all mentioned metrics
-  msoiltemp1  = c(
+  soiltemp1  = c(
     GlobAvgTimeAvgTable,
     GlobAvgAnnAvgTimeseries,
     GlobAvgTimeseries,
     TimeAvgMap
   ),
   # third layer is also evaulated but only by an annual time series
-  msoiltemp3  = c(GlobAvgAnnAvgTimeseries)
+  soiltemp3  = c(GlobAvgAnnAvgTimeseries)
 )
 ```
 

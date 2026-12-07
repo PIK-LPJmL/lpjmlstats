@@ -48,284 +48,309 @@ modifications in code or settings.
 See \link{GlobSumTimeAvgTable} for a typical example of a metric.
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{m_options}}{List of metric options
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{m_options}}{List of metric options
 Will be overwritten by the individual metric subclasses.}
 
-\item{\code{var_grp_list}}{List of variable groups. Each variable group contains the summaries
+    \item{\code{var_grp_list}}{List of variable groups. Each variable group contains the summaries
 and the comparisons for one variable.}
-}
-\if{html}{\out{</div>}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-Metric-summarize}{\code{Metric$summarize()}}
-\item \href{#method-Metric-compare}{\code{Metric$compare()}}
-\item \href{#method-Metric-plot}{\code{Metric$plot()}}
-\item \href{#method-Metric-arrange_plots}{\code{Metric$arrange_plots()}}
-\item \href{#method-Metric-check_input}{\code{Metric$check_input()}}
-\item \href{#method-Metric-capture_summary}{\code{Metric$capture_summary()}}
-\item \href{#method-Metric-store_summary}{\code{Metric$store_summary()}}
-\item \href{#method-Metric-add_comparisons}{\code{Metric$add_comparisons()}}
-\item \href{#method-Metric-add_compare_meta}{\code{Metric$add_compare_meta()}}
-\item \href{#method-Metric-transform_lpjml_calcs}{\code{Metric$transform_lpjml_calcs()}}
-\item \href{#method-Metric-generate_report_content}{\code{Metric$generate_report_content()}}
-\item \href{#method-Metric-print_metric_header}{\code{Metric$print_metric_header()}}
-\item \href{#method-Metric-print_metric_description}{\code{Metric$print_metric_description()}}
-\item \href{#method-Metric-print_year_subset}{\code{Metric$print_year_subset()}}
-\item \href{#method-Metric-clone}{\code{Metric$clone()}}
-}
+  \itemize{
+    \item \href{#method-Metric-summarize}{\code{Metric$summarize()}}
+    \item \href{#method-Metric-compare}{\code{Metric$compare()}}
+    \item \href{#method-Metric-plot}{\code{Metric$plot()}}
+    \item \href{#method-Metric-arrange_plots}{\code{Metric$arrange_plots()}}
+    \item \href{#method-Metric-check_input}{\code{Metric$check_input()}}
+    \item \href{#method-Metric-capture_summary}{\code{Metric$capture_summary()}}
+    \item \href{#method-Metric-store_summary}{\code{Metric$store_summary()}}
+    \item \href{#method-Metric-add_comparisons}{\code{Metric$add_comparisons()}}
+    \item \href{#method-Metric-add_compare_meta}{\code{Metric$add_compare_meta()}}
+    \item \href{#method-Metric-transform_lpjml_calcs}{\code{Metric$transform_lpjml_calcs()}}
+    \item \href{#method-Metric-generate_report_content}{\code{Metric$generate_report_content()}}
+    \item \href{#method-Metric-print_metric_header}{\code{Metric$print_metric_header()}}
+    \item \href{#method-Metric-print_metric_description}{\code{Metric$print_metric_description()}}
+    \item \href{#method-Metric-print_year_subset}{\code{Metric$print_year_subset()}}
+    \item \href{#method-Metric-clone}{\code{Metric$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-summarize"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-summarize}{}}}
-\subsection{Method \code{summarize()}}{
-Pipeline to summarize the raw data.
+\subsection{\code{Metric$summarize()}}{
+  Pipeline to summarize the raw data.
 Will be overwritten by the individual metric subclasses.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$summarize(data)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$summarize(data)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{data}}{Raw data to be summarized}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{data}}{Raw data to be summarized}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-compare"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-compare}{}}}
-\subsection{Method \code{compare()}}{
-Pipeline to compare the baseline summary with each under test summary
+\subsection{\code{Metric$compare()}}{
+  Pipeline to compare the baseline summary with each under test summary
 stored in the metric.
 Will be overwritten by the individual metric subclasses.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$compare(var_grp)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$compare(var_grp)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{var_grp}}{variable group}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{var_grp}}{variable group}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-plot"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-plot}{}}}
-\subsection{Method \code{plot()}}{
-Function to plot the results of the metric.
+\subsection{\code{Metric$plot()}}{
+  Function to plot the results of the metric.
 Will be overwritten by the individual metric subclasses.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$plot(var_grp)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$plot(var_grp)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{var_grp}}{variable group}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{var_grp}}{variable group}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-arrange_plots"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-arrange_plots}{}}}
-\subsection{Method \code{arrange_plots()}}{
-Function to arrange all plots of the metric in the respective
+\subsection{\code{Metric$arrange_plots()}}{
+  Function to arrange all plots of the metric in the respective
 section of the report.
 Will be overwritten by the individual metric subclasses.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$arrange_plots(plotlist)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$arrange_plots(plotlist)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{plotlist}}{list of ggplots or a tibble with summarized data}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{plotlist}}{list of ggplots or a tibble with summarized data}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-check_input"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-check_input}{}}}
-\subsection{Method \code{check_input()}}{
-Check metric specific requirements on an output before the
+\subsection{\code{Metric$check_input()}}{
+  Check metric specific requirements on an output before the
 benchmarking starts, see \link{check_settings}.
 Can be overwritten by metric subclasses that have such requirements.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$check_input(meta)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$check_input(meta)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{meta}}{Metadata of an output file, as returned by
+\link[lpjmlkit]{read_meta}}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Character vector describing the problems found; empty if none.
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{meta}}{Metadata of an output file, as returned by
-\link[lpjmlkit]{read_meta}}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Character vector describing the problems found; empty if none.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-capture_summary"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-capture_summary}{}}}
-\subsection{Method \code{capture_summary()}}{
-!Package internal method!
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$capture_summary(lpjml_calc, var, type)}\if{html}{\out{</div>}}
+\subsection{\code{Metric$capture_summary()}}{
+  !Package internal method!
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$capture_summary(lpjml_calc, var, type)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{lpjml_calc}}{Raw data to be summarized}
+      \item{\code{var}}{Variable name}
+      \item{\code{type}}{Type of data ("baseline" or "under_test")}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{lpjml_calc}}{Raw data to be summarized}
-
-\item{\code{var}}{Variable name}
-
-\item{\code{type}}{Type of data ("baseline" or "under_test")}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-store_summary"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-store_summary}{}}}
-\subsection{Method \code{store_summary()}}{
-!Package internal method!
+\subsection{\code{Metric$store_summary()}}{
+  !Package internal method!
 Store the summary in the variable group
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$store_summary(summary, var, type)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$store_summary(summary, var, type)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{summary}}{Summary to be stored}
+      \item{\code{var}}{Variable name}
+      \item{\code{type}}{Type of data ("baseline" or "under_test")}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{summary}}{Summary to be stored}
-
-\item{\code{var}}{Variable name}
-
-\item{\code{type}}{Type of data ("baseline" or "under_test")}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-add_comparisons"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-add_comparisons}{}}}
-\subsection{Method \code{add_comparisons()}}{
-!Package internal method!
+\subsection{\code{Metric$add_comparisons()}}{
+  !Package internal method!
 Compare and store the comparison in all variable groups
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$add_comparisons()}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$add_comparisons()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-add_compare_meta"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-add_compare_meta}{}}}
-\subsection{Method \code{add_compare_meta()}}{
-!Package internal method!
+\subsection{\code{Metric$add_compare_meta()}}{
+  !Package internal method!
 Add the position of the comparisons within the var_grp to meta
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$add_compare_meta(var_grp)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$add_compare_meta(var_grp)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{var_grp}}{variable group}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{var_grp}}{variable group}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-transform_lpjml_calcs"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-transform_lpjml_calcs}{}}}
-\subsection{Method \code{transform_lpjml_calcs()}}{
-!Package internal method!
+\subsection{\code{Metric$transform_lpjml_calcs()}}{
+  !Package internal method!
 Apply function to all lpjml_calcs in all eval groups and lists
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$transform_lpjml_calcs(fun, ...)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$transform_lpjml_calcs(fun, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{fun}}{Function to apply}
+      \item{\code{...}}{Additional arguments passed to fun}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{fun}}{Function to apply}
-
-\item{\code{...}}{Additional arguments passed to fun}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-generate_report_content"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-generate_report_content}{}}}
-\subsection{Method \code{generate_report_content()}}{
-!Package internal method!
+\subsection{\code{Metric$generate_report_content()}}{
+  !Package internal method!
 Generate the full report content of the metric.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$generate_report_content()}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$generate_report_content()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-print_metric_header"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-print_metric_header}{}}}
-\subsection{Method \code{print_metric_header()}}{
-!Package internal method!
+\subsection{\code{Metric$print_metric_header()}}{
+  !Package internal method!
 Function to print the metric header.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$print_metric_header()}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$print_metric_header()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-print_metric_description"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-print_metric_description}{}}}
-\subsection{Method \code{print_metric_description()}}{
-!Package internal method!
+\subsection{\code{Metric$print_metric_description()}}{
+  !Package internal method!
 Function to print the metric description.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$print_metric_description()}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$print_metric_description()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-print_year_subset"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-print_year_subset}{}}}
-\subsection{Method \code{print_year_subset()}}{
-!Package internal method!
+\subsection{\code{Metric$print_year_subset()}}{
+  !Package internal method!
 Function to print the year_subset metric option.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$print_year_subset()}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$print_year_subset()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Metric-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-Metric-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Metric$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{Metric$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Metric$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

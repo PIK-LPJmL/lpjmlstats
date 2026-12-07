@@ -31,7 +31,7 @@
 #' bin2cdf("output/vegc.bin.json", "output/vegc.nc")
 #'
 #' # With days time axis
-#' bin2cdf("output/mgpp.bin.json", "output/mgpp.nc", use_days = TRUE)
+#' bin2cdf("output/gpp.bin.json", "output/gpp.nc", use_days = TRUE)
 #' }
 #'
 #' @importFrom lpjmlkit read_io read_meta

@@ -149,7 +149,7 @@ a configuration change. New code is needed only when no existing metric expresse
 > **In the code**
 > ```r
 > settings <- list(vegc       = c(GlobSumTimeAvgTable, TimeAvgMap),
->                  msoiltemp1 = c(GlobAvgTimeAvgTable, TimeAvgMap))  # temperature: average, not sum
+>                  soiltemp1 = c(GlobAvgTimeAvgTable, TimeAvgMap))  # temperature: average, not sum
 > metric_options <- list(TimeAvgMap = list(highlight = "soiltemp1"))
 > ```
 

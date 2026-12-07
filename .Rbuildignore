@@ -21,3 +21,5 @@
 ^_pkgdown\.yml$
 ^CODE_STYLE\.md$
 ^dev$
+^CLAUDE.md$
+^AGENTS.md$

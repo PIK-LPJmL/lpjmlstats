@@ -5,7 +5,7 @@ create_ilamb_report <- function(baseline_dir = baseline_dir,
                                 under_test_dirs = under_test_dirs,
                                 sim_table = NULL,
                                 output_file = NULL,
-                                eval_vars = c("mgpp", "mevap", "mtransp", "mrh", "mnpp", "vegc"),
+                                eval_vars = c("gpp", "evap", "transp", "rh", "npp", "vegc"),
                                 ilamb_run_script = file.path(ilamb_dir, "ilamb_run_cmd.sh")) {
   # 1. Create the iLAMB output directory
   if (is.null(output_file) || length(output_file) == 0)
@@ -55,7 +55,7 @@ create_ilamb_report <- function(baseline_dir = baseline_dir,
   # 5. Convert vars to NetCDF using the R bin2cdf function
   process_var <- function(var) {
     for (dir in c(baseline_dir, under_test_dirs)) {
-      input_file <- file.path(dir, paste0(var, ".bin.json"))
+      input_file <- find_output_file(dir, var, ".bin.json")
       ident <- get_subfolder_name(dir)
 
       # Read metadata to get standardized variable name (bin2cdf will read it again,

@@ -7,97 +7,101 @@
 TimeAvgMapTreeCover metric
 }
 \section{Super classes}{
-\code{\link[lpjmlstats:Metric]{lpjmlstats::Metric}} -> \code{\link[lpjmlstats:TimeAvgMap]{lpjmlstats::TimeAvgMap}} -> \code{\link[lpjmlstats:TimeAvgMapWithAbs]{lpjmlstats::TimeAvgMapWithAbs}} -> \code{TimeAvgMapTreeCover}
+\code{\link[lpjmlstats:Metric]{Metric}} -> \code{\link[lpjmlstats:TimeAvgMap]{TimeAvgMap}} -> \code{\link[lpjmlstats:TimeAvgMapWithAbs]{TimeAvgMapWithAbs}} -> \code{TimeAvgMapTreeCover}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{m_options}}{See \link{TimeAvgMapWithAbs} for the documentation of the options of this metric.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{m_options}}{See \link{TimeAvgMapWithAbs} for the documentation of the options of this metric.}
 
-\item{\code{title}}{Section header used in the report}
+    \item{\code{title}}{Section header used in the report}
 
-\item{\code{description}}{Description used in the report}
-}
-\if{html}{\out{</div>}}
+    \item{\code{description}}{Description used in the report}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-TimeAvgMapTreeCover-summarize}{\code{TimeAvgMapTreeCover$summarize()}}
-\item \href{#method-TimeAvgMapTreeCover-check_input}{\code{TimeAvgMapTreeCover$check_input()}}
-\item \href{#method-TimeAvgMapTreeCover-clone}{\code{TimeAvgMapTreeCover$clone()}}
+  \itemize{
+    \item \href{#method-TimeAvgMapTreeCover-summarize}{\code{TimeAvgMapTreeCover$summarize()}}
+    \item \href{#method-TimeAvgMapTreeCover-check_input}{\code{TimeAvgMapTreeCover$check_input()}}
+    \item \href{#method-TimeAvgMapTreeCover-clone}{\code{TimeAvgMapTreeCover$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_compare_meta"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_compare_meta'><code>lpjmlstats::Metric$add_compare_meta()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_comparisons"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_comparisons'><code>lpjmlstats::Metric$add_comparisons()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="capture_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-capture_summary'><code>lpjmlstats::Metric$capture_summary()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="generate_report_content"><a href='../../lpjmlstats/html/Metric.html#method-Metric-generate_report_content'><code>lpjmlstats::Metric$generate_report_content()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_description"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_description'><code>lpjmlstats::Metric$print_metric_description()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_header"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_header'><code>lpjmlstats::Metric$print_metric_header()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_year_subset"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_year_subset'><code>lpjmlstats::Metric$print_year_subset()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="store_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-store_summary'><code>lpjmlstats::Metric$store_summary()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>lpjmlstats::Metric$transform_lpjml_calcs()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMapWithAbs" data-id="arrange_plots"><a href='../../lpjmlstats/html/TimeAvgMapWithAbs.html#method-TimeAvgMapWithAbs-arrange_plots'><code>lpjmlstats::TimeAvgMapWithAbs$arrange_plots()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMapWithAbs" data-id="compare"><a href='../../lpjmlstats/html/TimeAvgMapWithAbs.html#method-TimeAvgMapWithAbs-compare'><code>lpjmlstats::TimeAvgMapWithAbs$compare()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMapWithAbs" data-id="plot"><a href='../../lpjmlstats/html/TimeAvgMapWithAbs.html#method-TimeAvgMapWithAbs-plot'><code>lpjmlstats::TimeAvgMapWithAbs$plot()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_compare_meta"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_compare_meta'><code>Metric$add_compare_meta()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="add_comparisons"><a href='../../lpjmlstats/html/Metric.html#method-Metric-add_comparisons'><code>Metric$add_comparisons()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="capture_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-capture_summary'><code>Metric$capture_summary()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="generate_report_content"><a href='../../lpjmlstats/html/Metric.html#method-Metric-generate_report_content'><code>Metric$generate_report_content()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_description"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_description'><code>Metric$print_metric_description()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_metric_header"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_metric_header'><code>Metric$print_metric_header()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="print_year_subset"><a href='../../lpjmlstats/html/Metric.html#method-Metric-print_year_subset'><code>Metric$print_year_subset()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="store_summary"><a href='../../lpjmlstats/html/Metric.html#method-Metric-store_summary'><code>Metric$store_summary()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="Metric" data-id="transform_lpjml_calcs"><a href='../../lpjmlstats/html/Metric.html#method-Metric-transform_lpjml_calcs'><code>Metric$transform_lpjml_calcs()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMapWithAbs" data-id="arrange_plots"><a href='../../lpjmlstats/html/TimeAvgMapWithAbs.html#method-TimeAvgMapWithAbs-arrange_plots'><code>TimeAvgMapWithAbs$arrange_plots()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMapWithAbs" data-id="compare"><a href='../../lpjmlstats/html/TimeAvgMapWithAbs.html#method-TimeAvgMapWithAbs-compare'><code>TimeAvgMapWithAbs$compare()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="lpjmlstats" data-topic="TimeAvgMapWithAbs" data-id="plot"><a href='../../lpjmlstats/html/TimeAvgMapWithAbs.html#method-TimeAvgMapWithAbs-plot'><code>TimeAvgMapWithAbs$plot()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapTreeCover-summarize"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapTreeCover-summarize}{}}}
-\subsection{Method \code{summarize()}}{
-add up bands for tree fpcs
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapTreeCover$summarize(data)}\if{html}{\out{</div>}}
+\subsection{\code{TimeAvgMapTreeCover$summarize()}}{
+  add up bands for tree fpcs
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapTreeCover$summarize(data)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{data}}{LPJmLDataCalc object to be summarized}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{data}}{LPJmLDataCalc object to be summarized}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapTreeCover-check_input"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapTreeCover-check_input}{}}}
-\subsection{Method \code{check_input()}}{
-Check that the output has at least one band containing "tree".
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapTreeCover$check_input(meta)}\if{html}{\out{</div>}}
+\subsection{\code{TimeAvgMapTreeCover$check_input()}}{
+  Check that the output has at least one band containing "tree".
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapTreeCover$check_input(meta)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{meta}}{Metadata of an output file}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Character vector describing the problems found; empty if none.
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{meta}}{Metadata of an output file}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Character vector describing the problems found; empty if none.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-TimeAvgMapTreeCover-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-TimeAvgMapTreeCover-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{TimeAvgMapTreeCover$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{TimeAvgMapTreeCover$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{TimeAvgMapTreeCover$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

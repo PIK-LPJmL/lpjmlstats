@@ -607,7 +607,7 @@ LPJmLDataCalc$set("private", ".initialize",  function(lpjml_data) {
 #' (multiplied by the fractions) is taken.
 #' The pixel values are then again plotted with \link[lpjmlkit]{plot.LPJmLData}.
 #' @param ... Arguments passed to \link[lpjmlkit]{LPJmLData} plot method.
-#'
+#' @export
 plot.LPJmLDataCalc <- function(x, ...) {
   x$plot(...)
 }

@@ -4,6 +4,7 @@ S3method("*",LPJmLDataCalc)
 S3method("+",LPJmLDataCalc)
 S3method("-",LPJmLDataCalc)
 S3method("/",LPJmLDataCalc)
+S3method(plot,LPJmLDataCalc)
 S3method(subset,LPJmLDataCalc)
 export(.as_LPJmLDataCalc)
 export(CellSubsetAnnAvgTimeseries)
@@ -41,27 +42,39 @@ export(read_io_calc)
 export(set_lpjmlstats_settings)
 import(lpjmlkit)
 import(patchwork)
-importFrom(Matrix,Matrix)
-importFrom(Matrix,colSums)
-importFrom(Matrix,sparseMatrix)
+importFrom(Matrix,
+  Matrix,
+  colSums,
+  sparseMatrix
+)
 importFrom(R6,R6Class)
 importFrom(jsonlite,fromJSON)
-importFrom(lpjmlkit,read_io)
-importFrom(lpjmlkit,read_meta)
-importFrom(memoise,forget)
-importFrom(memoise,memoise)
+importFrom(lpjmlkit,
+  read_io,
+  read_meta
+)
+importFrom(memoise,
+  forget,
+  memoise
+)
 importFrom(methods,as)
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,hash)
+importFrom(rlang,
+  ":=",
+  .data,
+  hash
+)
 importFrom(rnaturalearth,ne_countries)
 importFrom(tidyselect,matches)
-importFrom(units,as_units)
-importFrom(units,deparse_unit)
-importFrom(units,drop_units)
-importFrom(units,set_units)
-importFrom(utils,capture.output)
-importFrom(utils,getFromNamespace)
-importFrom(utils,head)
-importFrom(utils,read.csv)
-importFrom(utils,tail)
+importFrom(units,
+  as_units,
+  deparse_unit,
+  drop_units,
+  set_units
+)
+importFrom(utils,
+  capture.output,
+  getFromNamespace,
+  head,
+  read.csv,
+  tail
+)

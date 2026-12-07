@@ -9,7 +9,7 @@ create_ilamb_report(
   under_test_dirs = under_test_dirs,
   sim_table = NULL,
   output_file = NULL,
-  eval_vars = c("mgpp", "mevap", "mtransp", "mrh", "mnpp", "vegc"),
+  eval_vars = c("gpp", "evap", "transp", "rh", "npp", "vegc"),
   ilamb_run_script = file.path(ilamb_dir, "ilamb_run_cmd.sh")
 )
 }
